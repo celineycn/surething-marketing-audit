@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SureThing · Marketing Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:       #f4f6fa;
+  --surface-1:#ffffff;
+  --surface-2:#f0f2f7;
+  --surface-3:#e6e9f0;
+  --border:   #d4d9e4;
+  --border-subtle:#e2e6ee;
+
+  --text-primary:   #1a1f2b;
+  --text-secondary:  #5c6478;
+  --text-tertiary:  #8e96a8;
+
+  --accent:     #2b7de9;
+  --accent-dim: #1a5cbf;
+  --accent-bg:  rgba(43,125,233,0.06);
+  --accent-border: rgba(43,125,233,0.12);
+
+  --green:  #16a06a;
+  --green-bg: rgba(22,160,106,0.07);
+  --amber:  #d19a00;
+  --amber-bg: rgba(209,154,0,0.07);
+  --red:    #dc4444;
+  --red-bg: rgba(220,68,68,0.07);
+  --purple: #a855f7;
+  --purple-bg: rgba(168,85,247,0.08);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+}
+
+html{font-size:14px; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--text-primary);
+  line-height:1.55;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── Top bar ─── */
+.topbar{box-shadow:0 1px 3px rgba(0,0,0,0.06);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:var(--space-lg) var(--space-xl);
+  border-bottom:1px solid var(--border-subtle);
+  background:var(--surface-1);
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(12px);
+}
+.topbar-brand{display:flex;align-items:center;gap:var(--space-md)}
+.topbar-logo{
+  width:28px;height:28px;border-radius:var(--radius-sm);
+  background:var(--accent);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:#fff;
+}
+.topbar-title{font-weight:600;font-size:1rem;color:var(--text-primary);letter-spacing:-0.01em}
+.topbar-sub{font-size:0.8rem;color:var(--text-tertiary);font-style:italic;font-family:var(--font-display)}
+.topbar-right{display:flex;align-items:center;gap:var(--space-md)}
+.topbar-pill{
+  font-size:0.75rem;padding:4px 10px;border-radius:99px;
+  background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-border);
+}
+.topbar-grade{
+  font-size:0.75rem;padding:4px 12px;border-radius:99px;
+  background:var(--red-bg);color:var(--red);border:1px solid rgba(220,68,68,0.15);
+  font-weight:700;letter-spacing:0.02em;
+}
+.topbar-time{font-size:0.75rem;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+
+/* ─── 4-column grid ─── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1px;
+  background:var(--border-subtle);
+  min-height:calc(100vh - 57px);
+}
+.column{background:var(--bg);padding:var(--space-xl);overflow-y:auto;max-height:calc(100vh - 57px);}
+.column::-webkit-scrollbar{width:4px}
+.column::-webkit-scrollbar-track{background:transparent}
+.column::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ─── Column header ─── */
+.col-header{margin-bottom:var(--space-xl);padding-bottom:var(--space-lg);border-bottom:1px solid var(--border-subtle)}
+.col-icon{
+  width:32px;height:32px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;margin-bottom:var(--space-md);
+}
+.col-icon.overview{background:var(--red-bg);color:var(--red)}
+.col-icon.seo{background:var(--green-bg);color:var(--green)}
+.col-icon.cro{background:var(--amber-bg);color:var(--amber)}
+.col-icon.distribution{background:var(--accent-bg);color:var(--accent)}
+.col-label{
+  font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
+  color:var(--text-tertiary);margin-bottom:var(--space-xs);
+}
+.col-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;letter-spacing:-0.02em;color:var(--text-primary)}
+
+/* ─── Section headers ─── */
+.section{margin-bottom:var(--space-xl)}
+.section-title{
+  font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;
+  color:var(--text-tertiary);margin-bottom:var(--space-md);
+  display:flex;align-items:center;gap:var(--space-sm);
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border-subtle)}
+
+/* ─── Drill-down accordion ─── */
+.drill{border-bottom:1px solid var(--border-subtle)}
+.drill-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--space-md) 0;cursor:pointer;user-select:none;
+  transition:color .15s;
+}
+.drill-header:hover{color:var(--accent)}
+.drill-label{font-size:0.85rem;font-weight:500}
+.drill-chevron{font-size:0.65rem;color:var(--text-tertiary);transition:transform .2s;}
+.drill.open .drill-chevron{transform:rotate(90deg)}
+.drill-body{
+  display:none;
+  padding:0 0 var(--space-lg) 0;
+  font-size:0.8rem;color:var(--text-secondary);line-height:1.6;
+}
+.drill.open .drill-body{display:block}
+
+/* ─── Overall score hero ─── */
+.score-hero{
+  background:var(--surface-1);border-radius:var(--radius-lg);
+  padding:var(--space-xl);margin-bottom:var(--space-xl);
+  border:1px solid var(--border-subtle);text-align:center;
+}
+.score-number{
+  font-family:var(--font-display);font-size:3.5rem;font-weight:600;
+  color:var(--red);line-height:1;margin-bottom:var(--space-xs);
+}
+.score-denom{font-size:1.2rem;color:var(--text-tertiary);font-family:var(--font-display)}
+.score-label{font-size:0.75rem;color:var(--text-tertiary);margin-bottom:var(--space-lg)}
+.score-grade{
+  display:inline-block;
+  font-size:1rem;font-weight:700;padding:6px 20px;border-radius:99px;
+  background:var(--red-bg);color:var(--red);border:1px solid rgba(220,68,68,0.15);
+  margin-bottom:var(--space-lg);
+}
+.score-tagline{font-size:0.8rem;color:var(--text-secondary);font-style:italic;font-family:var(--font-display)}
+
+/* ─── Gauges ─── */
+.gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-md);margin-bottom:var(--space-xl)}
+.gauge{
+  display:flex;flex-direction:column;align-items:center;
+  padding:var(--space-lg);border-radius:var(--radius-md);
+  background:var(--surface-1);border:1px solid var(--border-subtle);
+}
+.gauge-ring{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;
+  border:3px solid var(--border);
+}
+.gauge-ring.fail{color:var(--red);border-color:var(--red)}
+.gauge-ring.warn{color:var(--amber);border-color:var(--amber)}
+.gauge-ring.good{color:var(--green);border-color:var(--green)}
+.gauge-name{font-size:0.68rem;color:var(--text-tertiary);margin-top:var(--space-sm);text-align:center;line-height:1.3}
+
+/* ─── Check list ─── */
+.check-list{display:flex;flex-direction:column;gap:var(--space-sm)}
+.check-item{
+  display:flex;align-items:center;gap:var(--space-sm);
+  font-size:0.8rem;padding:var(--space-sm) var(--space-md);
+  border-radius:var(--radius-sm);background:var(--surface-1);
+}
+.check-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.check-icon.pass{background:var(--green-bg);color:var(--green)}
+.check-icon.warn{background:var(--amber-bg);color:var(--amber)}
+.check-icon.fail{background:var(--red-bg);color:var(--red)}
+.check-label{color:var(--text-secondary);flex:1}
+.check-badge{font-size:0.65rem;font-weight:600;padding:2px 8px;border-radius:99px}
+.check-badge.pass{background:var(--green-bg);color:var(--green)}
+.check-badge.warn{background:var(--amber-bg);color:var(--amber)}
+.check-badge.fail{background:var(--red-bg);color:var(--red)}
+
+/* ─── P0 blocker cards ─── */
+.blocker{
+  padding:var(--space-md);border-radius:var(--radius-md);
+  background:rgba(220,68,68,0.04);border:1px solid rgba(220,68,68,0.15);
+  margin-bottom:var(--space-sm);
+}
+.blocker-num{
+  font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;
+  color:var(--red);margin-bottom:var(--space-xs);
+}
+.blocker-title{font-size:0.85rem;font-weight:600;color:var(--text-primary);margin-bottom:var(--space-xs)}
+.blocker-desc{font-size:0.75rem;color:var(--text-secondary);line-height:1.5}
+
+/* ─── Recommendation cards ─── */
+.rec{
+  padding:var(--space-md);border-radius:var(--radius-md);
+  background:var(--surface-1);margin-bottom:var(--space-sm);
+  border:1px solid var(--border-subtle);
+}
+.rec-top{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-xs)}
+.rec-priority{
+  font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;
+  padding:2px 6px;border-radius:4px;flex-shrink:0;
+}
+.rec-priority.critical{background:var(--red-bg);color:var(--red)}
+.rec-priority.high{background:var(--amber-bg);color:var(--amber)}
+.rec-priority.med{background:var(--accent-bg);color:var(--accent)}
+.rec-title{font-size:0.8rem;font-weight:500;color:var(--text-primary)}
+.rec-desc{font-size:0.75rem;color:var(--text-tertiary);line-height:1.5}
+.rec-meta{display:flex;gap:var(--space-sm);margin-top:var(--space-sm);flex-wrap:wrap}
+.rec-tag{
+  font-size:0.65rem;padding:2px 7px;border-radius:4px;
+  background:var(--surface-2);color:var(--text-tertiary);border:1px solid var(--border-subtle);
+}
+
+/* ─── Metric row ─── */
+.metric-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:var(--space-sm) var(--space-md);
+  border-radius:var(--radius-sm);background:var(--surface-1);
+  margin-bottom:var(--space-sm);
+}
+.metric-name{font-size:0.8rem;color:var(--text-secondary)}
+.metric-val{font-size:0.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.metric-val.good{color:var(--green)}
+.metric-val.warn{color:var(--amber)}
+.metric-val.fail{color:var(--red)}
+.metric-val.neutral{color:var(--text-primary)}
+
+/* ─── Skill coverage map ─── */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm)}
+.skill-pill{
+  font-size:0.7rem;padding:5px 10px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;gap:5px;
+}
+.skill-pill.audited{background:var(--green-bg);color:var(--green);border:1px solid rgba(22,160,106,0.15)}
+.skill-pill.missing{background:var(--surface-2);color:var(--text-tertiary);border:1px solid var(--border-subtle)}
+.skill-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.skill-dot.audited{background:var(--green)}
+.skill-dot.missing{background:var(--border)}
+
+/* ─── Channel cards ─── */
+.channel{
+  padding:var(--space-md);border-radius:var(--radius-md);
+  background:var(--surface-1);margin-bottom:var(--space-sm);
+  border:1px solid var(--border-subtle);
+}
+.channel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-sm)}
+.channel-name{font-size:0.85rem;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:var(--space-sm)}
+.channel-score{font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.channel-score.good{background:var(--green-bg);color:var(--green)}
+.channel-score.warn{background:var(--amber-bg);color:var(--amber)}
+.channel-score.fail{background:var(--red-bg);color:var(--red)}
+.channel-desc{font-size:0.75rem;color:var(--text-secondary);line-height:1.5}
+
+/* ─── Quick wins ─── */
+.win{
+  display:flex;align-items:flex-start;gap:var(--space-sm);
+  padding:var(--space-sm) var(--space-md);border-radius:var(--radius-sm);
+  background:var(--surface-1);margin-bottom:var(--space-sm);
+  border-left:3px solid var(--green);
+}
+.win-icon{font-size:0.9rem;flex-shrink:0;margin-top:1px}
+.win-body{}
+.win-title{font-size:0.8rem;font-weight:500;color:var(--text-primary)}
+.win-skill{font-size:0.7rem;color:var(--text-tertiary)}
+
+/* ─── Verdict banner ─── */
+.verdict{
+  padding:var(--space-lg);border-radius:var(--radius-md);
+  background:linear-gradient(135deg, rgba(43,125,233,0.06) 0%, rgba(168,85,247,0.06) 100%);
+  border:1px solid var(--accent-border);margin-bottom:var(--space-xl);
+}
+.verdict-label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:var(--space-sm)}
+.verdict-text{font-size:0.85rem;color:var(--text-primary);line-height:1.6;font-family:var(--font-display)}
+
+/* ─── Framework badge ─── */
+.framework-badge{
+  display:inline-flex;align-items:center;gap:var(--space-xs);
+  font-size:0.7rem;padding:3px 10px;border-radius:99px;
+  background:var(--purple-bg);color:var(--purple);border:1px solid rgba(168,85,247,0.15);
+  margin-bottom:var(--space-lg);
+}
+
+/* Responsive */
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}.column{max-height:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">S</div>
+    <div>
+      <div class="topbar-title">Marketing Audit</div>
+      <div class="topbar-sub">surething.io · Corey Haines Framework</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-pill">10 Skills Audited</span>
+    <span class="topbar-grade">D+ · 3.9/10</span>
+    <span class="topbar-time" id="clock"></span>
+  </div>
+</div>
+
+<div class="grid">
+
+<!-- ═══════════════ COL 1: Overview ═══════════════ -->
+<div class="column">
+  <div class="col-header">
+    <div class="col-icon overview">🔍</div>
+    <div class="col-label">Agent 1 of 4</div>
+    <div class="col-title">Audit Overview</div>
+  </div>
+
+  <div class="score-hero">
+    <div class="score-number">3.9<span class="score-denom">/10</span></div>
+    <div class="score-label">Weighted score across 10 skills</div>
+    <div class="score-grade">D+</div>
+    <div class="score-tagline">"Good bones. Invisible to the world."</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skill Scores</div>
+    <div class="gauges">
+      <div class="gauge">
+        <div class="gauge-ring fail">2</div>
+        <div class="gauge-name">Positioning &amp; Messaging</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring fail">1</div>
+        <div class="gauge-name">SEO &amp; Content</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring warn">5</div>
+        <div class="gauge-name">Page CRO</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring warn">4</div>
+        <div class="gauge-name">Copywriting</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring warn">5</div>
+        <div class="gauge-name">Analytics</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring fail">2</div>
+        <div class="gauge-name">Distribution</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring fail">3</div>
+        <div class="gauge-name">Social Proof</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring fail">1</div>
+        <div class="gauge-name">AI SEO</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring warn">6</div>
+        <div class="gauge-name">PLG / Viral</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-ring fail">2</div>
+        <div class="gauge-name">Email Marketing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What's Actually Working</div>
+    <div class="check-list">
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">PostHog + GA4 + Sentry analytics stack</span>
+        <span class="check-badge pass">✓</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">Free plan entry point for PLG</span>
+        <span class="check-badge pass">✓</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">SOC II + CASA Tier 2 trust signals</span>
+        <span class="check-badge pass">✓</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">Clear brand voice (direct, witty)</span>
+        <span class="check-badge pass">✓</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">Login page copy (better than homepage)</span>
+        <span class="check-badge warn">Swap</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-label">Verdict</div>
+    <div class="verdict-text">The product has real promise. The positioning has soul. But the execution infrastructure — SEO, content, CRO, distribution — is nearly absent. You're invisible at the exact moment interest exists.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Framework</div>
+    <span class="framework-badge">★ Corey Haines · marketingskills</span>
+    <div class="drill">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">About this audit</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">Based on Corey Haines' 33-skill marketing framework (github.com/coreyhaines31/marketingskills). 10 of 33 skills audited against the live surething.io site. Remaining 23 skills (paid ads, retention, referral, revops, SEO tooling) require additional data access or are not yet applicable at current stage.</div>
+    </div>
+    <div class="drill">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">Skills not yet audited</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">Paid acquisition, retention/churn, referral programs, RevOps, affiliate, partnership, PR/media, community management, product-led SEO at scale, video marketing, podcast, localization, and competitive intelligence.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COL 2: SEO & Critical Issues ═══════════════ -->
+<div class="column">
+  <div class="col-header">
+    <div class="col-icon seo">🚨</div>
+    <div class="col-label">Agent 2 of 4</div>
+    <div class="col-title">P0 Blockers &amp; SEO</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">P0 — Killing You Right Now</div>
+
+    <div class="blocker">
+      <div class="blocker-num">Blocker 1 · SEO</div>
+      <div class="blocker-title">Blog is login-gated</div>
+      <div class="blocker-desc">Google sees zero content. All top-of-funnel organic traffic is dead before it starts. Every article you publish is invisible to search engines and GPT crawlers.</div>
+    </div>
+
+    <div class="blocker">
+      <div class="blocker-num">Blocker 2 · Content Architecture</div>
+      <div class="blocker-title">Only 2 public pages</div>
+      <div class="blocker-desc">No /features, /use-cases, /compare, /about, /pricing, /docs. You're a product people can't discover. Competitors with 50+ pages dominate every keyword you should own.</div>
+    </div>
+
+    <div class="blocker">
+      <div class="blocker-num">Blocker 3 · CRO</div>
+      <div class="blocker-title">Hero CTA → YouTube playlist</div>
+      <div class="blocker-desc">"See it in action" sends visitors to a YouTube playlist — maximum friction at maximum intent. Every visitor who clicks loses momentum. Replace with an in-page demo or direct signup.</div>
+    </div>
+
+    <div class="blocker">
+      <div class="blocker-num">Blocker 4 · Messaging</div>
+      <div class="blocker-title">Three competing headlines</div>
+      <div class="blocker-desc">'World's First General AI Agency' + 'Stunning Colleagues' + 'One team. One brain.' — three claims, zero story. Visitors can't explain what you do after 5 seconds.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SEO Audit (Score: 1/10)</div>
+    <div class="check-list">
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Blog publicly indexed</span>
+        <span class="check-badge fail">Dead</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Target keyword pages exist</span>
+        <span class="check-badge fail">Missing</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Internal linking structure</span>
+        <span class="check-badge fail">None</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Meta descriptions on all pages</span>
+        <span class="check-badge fail">Missing</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Schema markup (FAQ, Product, Org)</span>
+        <span class="check-badge fail">None</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">robots.txt configured</span>
+        <span class="check-badge warn">Check</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">AI bots allowed (GPTBot, ClaudeBot)</span>
+        <span class="check-badge warn">Verify</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">Page load speed</span>
+        <span class="check-badge warn">Unknown</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">AI SEO (Score: 1/10)</div>
+    <div class="metric-row">
+      <span class="metric-name">LLM visibility (GPT, Claude, Gemini)</span>
+      <span class="metric-val fail">Near zero</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Structured data for AI parsers</span>
+      <span class="metric-val fail">None</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">"What is SureThing?" FAQ block</span>
+      <span class="metric-val fail">Missing</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Perplexity / SearchGPT coverage</span>
+      <span class="metric-val fail">Not indexed</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Wikipedia / Crunchbase presence</span>
+      <span class="metric-val warn">Partial</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SEO Quick Actions</div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority critical">Critical</span>
+        <span class="rec-title">Ungated blog or public /blog subdomain</span>
+      </div>
+      <div class="rec-desc">Move blog to public or mirror top posts at /blog. Every day gated = zero compounding SEO value.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: High</span>
+        <span class="rec-tag">Impact: Very High</span>
+        <span class="rec-tag">skill: seo</span>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority critical">Critical</span>
+        <span class="rec-title">Add FAQ schema + 'What is SureThing?' block</span>
+      </div>
+      <div class="rec-desc">Instant AI SEO lift. Helps LLMs cite you. Helps Google surface you in answer boxes.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Low</span>
+        <span class="rec-tag">Impact: High</span>
+        <span class="rec-tag">skill: ai-seo</span>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority high">High</span>
+        <span class="rec-title">Create /compare/surething-vs-zapier page</span>
+      </div>
+      <div class="rec-desc">High commercial intent, low competition. Own "AI assistant alternative" keywords now before competition scales.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Med</span>
+        <span class="rec-tag">Impact: High</span>
+        <span class="rec-tag">skill: seo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COL 3: CRO & Messaging ═══════════════ -->
+<div class="column">
+  <div class="col-header">
+    <div class="col-icon cro">⚡</div>
+    <div class="col-label">Agent 3 of 4</div>
+    <div class="col-title">CRO &amp; Messaging</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Homepage CRO (Score: 5/10)</div>
+    <div class="check-list">
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">Above-fold headline present</span>
+        <span class="check-badge pass">Yes</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Single clear CTA</span>
+        <span class="check-badge fail">Fragmented</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">CTA goes to signup (not YouTube)</span>
+        <span class="check-badge fail">Fix Now</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">Social proof above fold</span>
+        <span class="check-badge warn">Weak</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Mid-page email capture</span>
+        <span class="check-badge fail">Missing</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon fail">✗</div>
+        <span class="check-label">Feature/use-case section</span>
+        <span class="check-badge fail">Missing</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon warn">!</div>
+        <span class="check-label">Pricing visible or linked</span>
+        <span class="check-badge warn">Hidden</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon pass">✓</div>
+        <span class="check-label">Mobile responsive</span>
+        <span class="check-badge pass">Yes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Copywriting (Score: 4/10)</div>
+    <div class="drill open">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">Headline problem</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">Three competing claims fight for attention. Visitor can't tell what you do. Best copy on the whole site lives on the <strong>login page</strong> — move it to the homepage immediately.</div>
+    </div>
+    <div class="drill">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">Current hero copy</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">"World's First General AI Agency" — too abstract. "Stunning Colleagues" — confusing. "One team. One brain." — intriguing but unexplained. Pick one and commit.</div>
+    </div>
+    <div class="drill">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">Recommended headline direction</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">Lead with the outcome, not the category. "Your AI team that handles email, calendar, and research — 24/7, without setup." Then follow with the positioning: "Not a chatbot that forgets. A living system that compounds."</div>
+    </div>
+    <div class="drill">
+      <div class="drill-header" onclick="toggleDrill(this)">
+        <span class="drill-label">SureThing 2.0 messaging opportunity</span>
+        <span class="drill-chevron">▶</span>
+      </div>
+      <div class="drill-body">The 2.0 vision is compelling: paste a GitHub link → instant live agency + dashboard. That's the demo. That's the story. Lead with the transformation: input (link) → output (working employee + GUI). The current site doesn't hint at this at all.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Messaging Audit</div>
+    <div class="metric-row">
+      <span class="metric-name">5-second clarity test</span>
+      <span class="metric-val fail">Fail</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Differentiation from Zapier/n8n clear</span>
+      <span class="metric-val fail">No</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Target persona addressed directly</span>
+      <span class="metric-val warn">Partial</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Pain-first copy structure</span>
+      <span class="metric-val warn">Weak</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Proof of claims (data/stories)</span>
+      <span class="metric-val fail">None</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-name">Brand voice consistency</span>
+      <span class="metric-val good">Strong</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">CRO Recommendations</div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority critical">Critical</span>
+        <span class="rec-title">Replace YouTube CTA with demo embed or signup</span>
+      </div>
+      <div class="rec-desc">Hero CTA should convert. Either inline a 60-sec demo GIF/video or point to /signup directly. Never break momentum at max intent.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Low</span>
+        <span class="rec-tag">Impact: Very High</span>
+        <span class="rec-tag">skill: page-cro</span>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority high">High</span>
+        <span class="rec-title">Use login page tagline as homepage hero</span>
+      </div>
+      <div class="rec-desc">The login screen has better copy than the homepage. Swap immediately, test with a free tool like Microsoft Clarity.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Very Low</span>
+        <span class="rec-tag">Impact: High</span>
+        <span class="rec-tag">skill: copywriting</span>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority high">High</span>
+        <span class="rec-title">Add mid-page email capture</span>
+      </div>
+      <div class="rec-desc">Place after the manifesto section. "Get early access to 2.0" hooks 2.0-curious visitors who aren't ready to sign up today.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Low</span>
+        <span class="rec-tag">Impact: Med-High</span>
+        <span class="rec-tag">skill: email-marketing</span>
+      </div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority med">Med</span>
+        <span class="rec-title">Add 6am–11pm use-case section</span>
+      </div>
+      <div class="rec-desc">Show a day-in-the-life: "6am: SureThing reads your inbox. 9am: drafts replies, flags priorities. 5pm: sends your weekly summary." Makes the abstract concrete.</div>
+      <div class="rec-meta">
+        <span class="rec-tag">Effort: Med</span>
+        <span class="rec-tag">Impact: High</span>
+        <span class="rec-tag">skill: copywriting</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COL 4: Distribution & Action Plan ═══════════════ -->
+<div class="column">
+  <div class="col-header">
+    <div class="col-icon distribution">📡</div>
+    <div class="col-label">Agent 4 of 4</div>
+    <div class="col-title">Distribution &amp; Actions</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Channel Health</div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">🐦 Twitter / X</span>
+        <span class="channel-score warn">5/10</span>
+      </div>
+      <div class="channel-desc">Active presence. Good voice. Missing hook-to-CTA pipeline. Tweets don't funnel to product. No pinned demo thread. Driven 73% of early signups — biggest leverage point.</div>
+    </div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">📖 Organic SEO</span>
+        <span class="channel-score fail">1/10</span>
+      </div>
+      <div class="channel-desc">Essentially zero. Blog gated, no landing pages, no keyword strategy visible. Fix blog indexing first — SEO compounds from day 1.</div>
+    </div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">📧 Email Marketing</span>
+        <span class="channel-score fail">2/10</span>
+      </div>
+      <div class="channel-desc">No visible email capture on homepage. No drip sequence visible. No newsletter. Email is highest ROI channel for SaaS — currently untapped.</div>
+    </div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">👤 KOL / Influencer</span>
+        <span class="channel-score warn">6/10</span>
+      </div>
+      <div class="channel-desc">8% of signups from Instagram KOL. Active campaigns. Good signal — worth doubling down. Need to close the loop between KOL content and conversion tracking.</div>
+    </div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">💬 Reddit</span>
+        <span class="channel-score fail">3/10</span>
+      </div>
+      <div class="channel-desc">4% of signups. Present but not systematic. r/nocode, r/entrepreneur, r/productivity are high-intent communities not yet owned.</div>
+    </div>
+
+    <div class="channel">
+      <div class="channel-top">
+        <span class="channel-name">🗂️ Product Hunt / TAAFT</span>
+        <span class="channel-score warn">5/10</span>
+      </div>
+      <div class="channel-desc">12% of signups from TAAFT. Product Hunt launch not yet done or underperforming. High upside for a coordinated PH launch.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">This Week's Quick Wins</div>
+
+    <div class="win">
+      <div class="win-icon">🔧</div>
+      <div class="win-body">
+        <div class="win-title">Replace 'See it in action' CTA</div>
+        <div class="win-skill">page-cro · 30 min effort</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-icon">✍️</div>
+      <div class="win-body">
+        <div class="win-title">Swap hero headline with login page copy</div>
+        <div class="win-skill">copywriting · 15 min effort</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-icon">🤖</div>
+      <div class="win-body">
+        <div class="win-title">Add FAQ block + schema markup</div>
+        <div class="win-skill">ai-seo · 2 hr effort</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-icon">🚫</div>
+      <div class="win-body">
+        <div class="win-title">Verify robots.txt allows AI bots</div>
+        <div class="win-skill">ai-seo · 10 min effort</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-icon">📧</div>
+      <div class="win-body">
+        <div class="win-title">Add "Get 2.0 early access" email capture</div>
+        <div class="win-skill">email-marketing · 1 hr effort</div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="win-icon">📊</div>
+      <div class="win-body">
+        <div class="win-title">Set up homepage → signup funnel in PostHog</div>
+        <div class="win-skill">analytics-tracking · 2 hr effort</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skills Coverage Map</div>
+    <div class="skill-grid">
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>positioning</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>seo</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>page-cro</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>copywriting</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>analytics</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>distribution</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>social-proof</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>ai-seo</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>plg-viral</div>
+      <div class="skill-pill audited"><div class="skill-dot audited"></div>email-mktg</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>paid-ads</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>retention</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>referral</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>revops</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>affiliate</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>partnerships</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>pr-media</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>community</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>video-mktg</div>
+      <div class="skill-pill missing"><div class="skill-dot missing"></div>+14 more</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">30-Day Priority Stack</div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority critical">Week 1</span>
+        <span class="rec-title">Fix the 4 P0 blockers</span>
+      </div>
+      <div class="rec-desc">CTA, blog visibility, FAQ schema, AI bot access. Foundational — everything else builds on this.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority high">Week 2</span>
+        <span class="rec-title">Launch email capture + drip sequence</span>
+      </div>
+      <div class="rec-desc">Set up 2.0 waitlist. Build a 5-email onboarding drip. Start collecting intent signals before 2.0 ships.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority high">Week 3</span>
+        <span class="rec-title">Publish 3 high-intent landing pages</span>
+      </div>
+      <div class="rec-desc">/features, /use-cases (solopreneur), /compare. Own the pages that intercept commercial intent.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-top">
+        <span class="rec-priority med">Week 4</span>
+        <span class="rec-title">Twitter thread + Product Hunt prep</span>
+      </div>
+      <div class="rec-desc">Ship a "here's what SureThing does in a day" thread. Start PH launch coordination for 2.0.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+function toggleDrill(header){
+  const drill = header.parentElement;
+  drill.classList.toggle('open');
+}
+
+// Clock
+function updateClock(){
+  const now = new Date();
+  const t = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const d = now.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const el = document.getElementById('clock');
+  if(el) el.textContent = d + ' · ' + t;
+}
+updateClock();
+setInterval(updateClock, 10000);
+</script>
+</body>
+</html>
